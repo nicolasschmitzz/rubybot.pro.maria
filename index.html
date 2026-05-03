@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificação de Segurança</title>
+  <title>Maria Eduarda</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
@@ -11,7 +11,8 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #0f1123;
+      background: #c9b8b8;
+      background-image: radial-gradient(ellipse at 60% 40%, #d4c4c4 0%, #b8a8a8 50%, #a89898 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -20,124 +21,175 @@
     }
 
     .card {
-      background: #181c2e;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 20px;
-      padding: 40px 36px 32px;
+      background: #1e1e2e;
+      border-radius: 24px;
+      padding: 32px 28px 20px;
       width: 100%;
-      max-width: 420px;
+      max-width: 340px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      overflow: hidden;
+      position: relative;
     }
 
-    .icon-wrap {
-      width: 64px;
-      height: 64px;
-      background: rgba(100, 110, 200, 0.25);
-      border-radius: 16px;
+    /* Avatar */
+    .avatar-wrap {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 2px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Location */
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 8px;
+    }
+
+    .location svg {
+      width: 11px;
+      height: 11px;
+      fill: rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+
+    /* Name row */
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .verified {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Status */
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+      50% { box-shadow: 0 0 0 4px rgba(34,197,94,0); }
+    }
+
+    .online-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: #22c55e;
+    }
+
+    /* Response time */
+    .response-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 24px;
+    }
+
+    .response-row svg {
+      width: 13px;
+      height: 13px;
+      stroke: rgba(255,255,255,0.35);
+      stroke-width: 1.8;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .response-text {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      width: 100%;
+      background: #e02020;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 22px;
-    }
-
-    .icon-wrap svg {
-      width: 32px;
-      height: 32px;
-      fill: none;
-      stroke: #ffffff;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .title {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-      text-align: center;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .confirm-wrap {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 12px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      gap: 10px;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.1s ease;
       margin-bottom: 18px;
     }
 
-    .confirm-wrap:hover {
-      background: rgba(255,255,255,0.07);
-    }
+    .cta-btn:hover { background: #c41a1a; }
+    .cta-btn:active { transform: scale(0.98); }
 
-    .confirm-wrap.checked {
-      background: rgba(0, 200, 100, 0.08);
-      border-color: rgba(0, 200, 100, 0.35);
-    }
-
-    .custom-checkbox {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid rgba(255,255,255,0.25);
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #ffffff;
       flex-shrink: 0;
-      transition: all 0.2s ease;
     }
 
-    .confirm-wrap.checked .custom-checkbox {
-      background: #00c864;
-      border-color: #00c864;
+    /* Progress bar at bottom */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 4px;
     }
 
-    .custom-checkbox svg {
-      width: 12px;
-      height: 12px;
-      stroke: white;
-      stroke-width: 3;
-      fill: none;
-      opacity: 0;
-      transform: scale(0.5);
-      transition: all 0.2s ease;
+    .progress-bar-inner {
+      height: 100%;
+      width: 20%;
+      background: #e02020;
+      border-radius: 2px;
     }
 
-    .confirm-wrap.checked .custom-checkbox svg {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .confirm-label {
-      font-size: 16px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .footer-note {
-      font-size: 12px;
-      color: rgba(255,255,255,0.25);
-    }
-
-    /* Overlay */
+    /* Redirect overlay */
     .redirect-overlay {
       position: fixed;
       inset: 0;
@@ -161,8 +213,8 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 3px solid rgba(0,200,100,0.15);
-      border-top-color: #00c864;
+      border: 3px solid rgba(224,32,32,0.2);
+      border-top-color: #e02020;
       animation: spin 0.8s linear infinite;
       margin-bottom: 18px;
     }
@@ -175,33 +227,58 @@
       color: rgba(255,255,255,0.8);
     }
 
-    @media (max-width: 480px) {
-      .card { padding: 32px 20px 26px; }
-      .title { font-size: 20px; }
+    @media (max-width: 400px) {
+      .card { padding: 28px 20px 18px; }
+      .name { font-size: 20px; }
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <div class="icon-wrap">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <polyline points="9 12 11 14 15 10"/>
+    <div class="avatar-wrap">
+      <img src="foto.webp" alt="Maria Eduarda" onerror="this.style.background='#3a3a55';this.style.display='block'" />
+    </div>
+
+    <div class="location">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      São Paulo-SP
+    </div>
+
+    <div class="name-row">
+      <span class="name">Maria Eduarda</span>
+      <svg class="verified" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="11" fill="#1D9BF0"/>
+        <path d="M6.5 11.5L9.5 14.5L15.5 8.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
 
-    <h1 class="title">Verificação de<br>segurança</h1>
-    <p class="subtitle">Confirme seu acesso para continuar.</p>
-
-    <div class="confirm-wrap" id="confirmWrap" onclick="handleConfirm()">
-      <div class="custom-checkbox" id="checkbox">
-        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <span class="confirm-label">Confirmar acesso</span>
+    <div class="status-row">
+      <div class="online-dot"></div>
+      <span class="online-text">Online agora</span>
     </div>
 
-    <span class="footer-note">Redirecionamento rápido e automático</span>
+    <div class="response-row">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span class="response-text">Responde em ~2min</span>
+    </div>
+
+    <button class="cta-btn" onclick="handleClick()">
+      <!-- Telegram icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.539l-2.95-.924c-.64-.204-.654-.64.136-.948l11.526-4.443c.537-.194 1.006.131.37.024z"/>
+      </svg>
+      Clique Aqui
+    </button>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-inner"></div>
+    </div>
   </div>
 
   <div class="redirect-overlay" id="overlay">
@@ -210,18 +287,13 @@
   </div>
 
   <script>
-    function handleConfirm() {
-      var wrap = document.getElementById('confirmWrap');
-      wrap.classList.add('checked');
-      wrap.style.pointerEvents = 'none';
-
+    function handleClick() {
       setTimeout(function() {
         document.getElementById('overlay').classList.add('show');
-      }, 300);
-
+      }, 150);
       setTimeout(function() {
-        window.location.href = 'https://t.me/eusoumariaeduardabot';
-      }, 1400);
+        window.location.href = 'https://t.me/euamariaeduardaa_bot';
+      }, 1200);
     }
   </script>
 
